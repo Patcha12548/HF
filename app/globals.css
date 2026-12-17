@@ -95,11 +95,19 @@ h2 { font-size: 1.35rem; line-height: 1.45; margin-bottom: 8px; }
 .field-grid .field-label { margin: 0; }
 .radio-list { display: grid; gap: 10px; }
 .radio-choice, .check-choice { min-height: 58px; display: flex; align-items: center; gap: 13px; padding: 10px 14px; border: 1.5px solid #c4d2cd; border-radius: 11px; cursor: pointer; line-height: 1.45; }
+.radio-choice { position: relative; min-height: 88px; }
 .radio-choice:has(input:checked), .check-choice:has(input:checked) { border-color: var(--green); background: #f0f7f3; }
+.radio-choice.status-good { --option-tone: #287c57; --option-wash: #edf7f1; }
+.radio-choice.status-caution { --option-tone: #96610b; --option-wash: #fff6df; }
+.radio-choice.status-danger { --option-tone: #a63636; --option-wash: #fff0ee; }
+.radio-choice:has(input:checked) { border-color: var(--option-tone); background: var(--option-wash); }
 .radio-choice input, .check-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .radio-dot { display: grid; place-items: center; width: 25px; height: 25px; flex: 0 0 25px; border: 2px solid #718b84; border-radius: 50%; }
-.radio-choice input:checked + .radio-dot { border: 7px solid var(--green); }
+.radio-choice input:checked + .radio-dot { border: 7px solid var(--option-tone, var(--green)); }
 .radio-choice input:focus-visible + .radio-dot, .check-choice input:focus-visible + .check-box { outline: 3px solid #2b8775; outline-offset: 4px; }
+.option-illustration { display: grid; place-items: center; width: 76px; height: 64px; flex: 0 0 76px; border-radius: 12px; background: var(--option-wash); }
+.option-illustration svg { display: block; width: 72px; height: 64px; }
+.radio-label { color: var(--ink); font-weight: 600; }
 .check-row { display: flex; gap: 12px; }
 .check-choice { flex: 1; justify-content: center; font-weight: 600; }
 .check-box { display: grid; place-items: center; width: 25px; height: 25px; border: 2px solid #718b84; border-radius: 6px; color: transparent; }

@@ -6,7 +6,7 @@ import { beginLiffLogin, initLiff, isLocalDevelopment, liffToken } from "@/lib/l
 import { PatientHeader } from "@/components/patient-header";
 import { Icon } from "@/components/icon";
 import { breathOptions, edemaOptions, sleepOptions } from "@/lib/health";
-import type { HealthEntryInput } from "@/lib/types";
+import type { HealthEntryInput, HealthStatus } from "@/lib/types";
 
 type Loaded = { token: string; today: string; entry: (HealthEntryInput & { date: string }) | null; error?: string };
 
@@ -57,9 +57,26 @@ export default function EntryPage() {
   </main></>;
 }
 
-function RadioSection({ name, title, options, selected }: { name: "edema" | "breathlessness" | "sleep"; title: string; options: { value: string; label: string }[]; selected: string | null }) {
+function RadioSection({ name, title, options, selected }: { name: "edema" | "breathlessness" | "sleep"; title: string; options: { value: string; label: string; status: HealthStatus }[]; selected: string | null }) {
   const [selectedValue, setSelectedValue] = useState<string | null>(selected);
-  return <fieldset className="form-section radio-section"><legend><span className="step-number">{name === "edema" ? "2" : name === "breathlessness" ? "3" : "4"}</span><HealthIllustration type={name} />{title}</legend><div className="radio-list">{options.map((option) => <label className="radio-choice" key={option.value}><input type="radio" name={name} value={option.value} required checked={option.value === selectedValue} onClick={(event) => { if (selectedValue === option.value) { event.preventDefault(); setSelectedValue(null); } }} onChange={() => setSelectedValue(option.value)} /><span className="radio-dot" />{option.label}</label>)}</div></fieldset>;
+  return <fieldset className="form-section radio-section"><legend><span className="step-number">{name === "edema" ? "2" : name === "breathlessness" ? "3" : "4"}</span><HealthIllustration type={name} />{title}</legend><div className="radio-list">{options.map((option) => <label className={`radio-choice status-${option.status}`} key={option.value}><input type="radio" name={name} value={option.value} required checked={option.value === selectedValue} onClick={(event) => { if (selectedValue === option.value) { event.preventDefault(); setSelectedValue(null); } }} onChange={() => setSelectedValue(option.value)} /><span className="radio-dot" /><OptionIllustration type={name} value={option.value} /><span className="radio-label">{option.label}</span></label>)}</div></fieldset>;
+}
+
+function OptionIllustration({ type, value }: { type: "edema" | "breathlessness" | "sleep"; value: string }) {
+  const status = value === "none" || value === "normal" || value === "flat" ? "good" : value === "ankle" || value === "fast_walk" || value === "cough_or_breathless" ? "caution" : "danger";
+  return <span className={`option-illustration illustration-${status}`} aria-hidden="true"><svg viewBox="0 0 72 64" fill="none">
+    {type === "edema" ? <>
+      <path d="M22 8v23c0 4-3 8-6 12l-4 7c-1 2 1 4 3 4h17c3 0 4-2 3-4l-3-8c-1-3-1-7-1-11V8" fill="#fff" stroke="#526b65" strokeWidth="2.4" strokeLinejoin="round"/>
+      <path d="M41 8v23c0 4-3 8-6 12l-4 7c-1 2 1 4 3 4h17c3 0 4-2 3-4l-3-8c-1-3-1-7-1-11V8" fill="#fff" stroke="#526b65" strokeWidth="2.4" strokeLinejoin="round"/>
+      <path d={status === "good" ? "M15 48h13m8 0h13" : status === "caution" ? "M12 45c4-2 9-2 13 0m4 0c4-2 9-2 13 0" : "M13 40c4-2 9-2 13 0m4 0c4-2 9-2 13 0"} stroke={status === "good" ? "#3a8c68" : status === "caution" ? "#c88818" : "#cc4c4c"} strokeWidth="5" strokeLinecap="round"/>
+      {status !== "good" && <path d={status === "caution" ? "M12 39v12m28-12v12" : "M11 33v18m30-18v18"} stroke={status === "caution" ? "#e3aa3c" : "#dd6660"} strokeWidth="2" strokeLinecap="round"/>}
+    </> : type === "breathlessness" ? <>
+      {status === "good" ? <><path d="M8 20h11m-8-6 6 6-6 6" stroke="#65a78a" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/><circle cx="39" cy="15" r="6" fill="#e5b883"/><path d="M38 22c-5 4-7 10-6 17l-6 11m12-26 8 9 8 1m-19 5 8 6 2 9m-9-14-9-2" stroke="#47766d" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/><path d="m42 27 5 5" stroke="#d48c6a" strokeWidth="4" strokeLinecap="round"/></> : status === "caution" ? <><path d="M7 17h10m-8-5 5 5-5 5m43-6h8" stroke="#dba435" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/><circle cx="35" cy="14" r="6" fill="#e5b883"/><path d="M34 21c-5 5-7 11-5 18l-5 10m11-27 9 10 10 2m-21 5 9 6 2 8m-10-14-9-1" stroke="#526b65" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/><path d="M27 26c3-2 7-2 10 0" stroke="#ce5e58" strokeWidth="2.5" strokeLinecap="round"/></> : <><path d="M16 12l3 4-3 4m36-8 3 4-3 4" stroke="#cc5550" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/><path d="M19 49c1-8 7-13 16-13 8 0 13 3 16 8v7H19" fill="#fff" stroke="#526b65" strokeWidth="2.4" strokeLinejoin="round"/><circle cx="35" cy="18" r="6" fill="#e5b883"/><path d="M35 25v10m-6-4 6 4 6-4" stroke="#526b65" strokeWidth="4" strokeLinecap="round"/><path d="m48 11 1.5 3.5L53 16l-3.5 1.5L48 21l-1.5-3.5L43 16l3.5-1.5L48 11Z" fill="#e5b34a"/></>}
+    </> : <>
+      <path d="M9 42h54v8H9z" fill="#e9eff1" stroke="#607b7b" strokeWidth="2.3" strokeLinejoin="round"/><path d="M13 42V28h13c5 0 8 3 8 8v6" fill="#fff" stroke="#607b7b" strokeWidth="2.3" strokeLinejoin="round"/><path d="M14 50v5m45-5v5" stroke="#607b7b" strokeWidth="2.3" strokeLinecap="round"/>
+      {status === "good" ? <><circle cx="28" cy="29" r="5" fill="#e5b883"/><path d="M31 34c6 0 12 2 16 6H33l-7-5" fill="#739a8c" stroke="#526b65" strokeWidth="2" strokeLinejoin="round"/><path d="M50 16a8 8 0 1 0 8 11 8 8 0 0 1-8-11Z" fill="#edc85c"/></> : status === "caution" ? <><circle cx="28" cy="28" r="5" fill="#e5b883"/><path d="M31 33c5 1 9 4 11 9H32l-7-6" fill="#739a8c" stroke="#526b65" strokeWidth="2" strokeLinejoin="round"/><path d="M49 18c-3-3-8-2-8 2v18" stroke="#d39a33" strokeWidth="2.5" strokeLinecap="round"/><path d="M47 16h7" stroke="#d39a33" strokeWidth="2.5" strokeLinecap="round"/></> : <><circle cx="29" cy="26" r="5" fill="#e5b883"/><path d="M32 31c5 0 9 2 11 5m-12 1 10 7" stroke="#526b65" strokeWidth="4" strokeLinecap="round"/><path d="M49 15h7v29" stroke="#cc5550" strokeWidth="2.5" strokeLinecap="round"/><path d="m45 22 3-3m-3 8 3-3" stroke="#cc5550" strokeWidth="2" strokeLinecap="round"/></>}
+    </>}
+  </svg></span>;
 }
 
 function HealthIllustration({ type }: { type: "edema" | "breathlessness" | "sleep" }) {
