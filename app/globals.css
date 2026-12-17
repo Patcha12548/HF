@@ -107,6 +107,8 @@ h2 { font-size: 1.35rem; line-height: 1.45; margin-bottom: 8px; }
 .radio-choice input:focus-visible + .radio-dot, .check-choice input:focus-visible + .check-box { outline: 3px solid #2b8775; outline-offset: 4px; }
 .option-illustration { display: grid; place-items: center; width: 76px; height: 64px; flex: 0 0 76px; border-radius: 12px; background: var(--option-wash); }
 .option-illustration svg { display: block; width: 72px; height: 64px; }
+.option-illustration.has-photo { overflow: hidden; background: #fff; }
+.option-illustration.has-photo img { display: block; width: 76px; height: 57px; object-fit: contain; }
 .radio-label { color: var(--ink); font-weight: 600; }
 .check-row { display: flex; gap: 12px; }
 .check-choice { flex: 1; justify-content: center; font-weight: 600; }
