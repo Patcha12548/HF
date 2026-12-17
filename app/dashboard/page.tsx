@@ -19,12 +19,13 @@ export default function DashboardPage() {
   }).catch((e) => setError(e.message)); }, []);
   async function login() { try { await beginLiffLogin(); } catch (e) { setError(e instanceof Error ? e.message : "เชื่อมต่อ LINE ไม่สำเร็จ"); } }
   useEffect(() => { setSaved(new URLSearchParams(window.location.search).has("saved")); }, []);
+  const guidance = overallGuidanceFor(data?.status?.overall);
   return <><PatientHeader current="dashboard" /><main className="patient-main dashboard-main">
     {saved && <div className="success-banner"><Icon name="check" />บันทึกข้อมูลเรียบร้อยแล้ว</div>}
     {!data ? <div className="loading-box">{error ? <><p>{error}</p><button className="primary-button" onClick={login}>เข้าสู่ระบบด้วย LINE</button></> : "กำลังโหลดข้อมูลสุขภาพ…"}</div> : <>
-      <div className="dash-heading"><div><p className="date-line">{dateText(data.today)}</p><h1>สุขภาพของฉัน</h1><p className="muted">บันทึกวันนี้ ช่วยให้เห็นการเปลี่ยนแปลงของร่างกาย</p></div><Link className="primary-button" href="/from">{data.todayEntry ? "แก้ไขบันทึกวันนี้" : "บันทึกสุขภาพวันนี้"}<Icon name="arrow" /></Link></div>
-      {!data.todayEntry ? <section className="empty-state"><span className="section-icon"><Icon name="calendar" /></span><h2>วันนี้ยังไม่ได้บันทึกสุขภาพ</h2><p>บันทึกข้อมูลวันนี้เพื่อดูแนวโน้มและสถานะสุขภาพของคุณ</p><Link href="/from" className="primary-button">เริ่มบันทึกวันนี้<Icon name="arrow" /></Link></section> : <>
-        <section className={`overall-panel status-${data.status?.overall}`}><div><p className="panel-label">สถานะสุขภาพวันนี้</p><h2>{statusLabels[data.status?.overall as keyof typeof statusLabels]}</h2><p>{data.status?.overall === "see_doctor" ? "กรุณาติดต่อทีมดูแลหรือพบแพทย์โดยเร็ว" : "สรุปจากข้อมูลที่คุณบันทึกวันนี้"}</p></div><span className="overall-icon"><Icon name={data.status?.overall === "excellent" || data.status?.overall === "good" ? "heart" : "activity"} size={32} /></span></section>
+      <div className="dash-heading"><div className="dash-intro"><span className="section-icon calendar-art"><Icon name="calendar" size={58} /></span><div><p className="date-line">{dateText(data.today)}</p><h1>สุขภาพของฉัน</h1><p className="muted">บันทึกวันนี้ ช่วยให้เห็นการเปลี่ยนแปลงของร่างกาย</p></div></div><Link className="primary-button" href="/from">{data.todayEntry ? "แก้ไขบันทึกวันนี้" : "บันทึกสุขภาพวันนี้"}<Icon name="arrow" /></Link></div>
+      {!data.todayEntry ? <section className="empty-state"><span className="section-icon calendar-art"><Icon name="calendar" size={58} /></span><h2>วันนี้ยังไม่ได้บันทึกสุขภาพ</h2><p>บันทึกข้อมูลวันนี้เพื่อดูแนวโน้มและสถานะสุขภาพของคุณ</p><Link href="/from" className="primary-button">เริ่มบันทึกวันนี้<Icon name="arrow" /></Link></section> : <>
+        <section className={`overall-panel status-${data.status?.overall}`}><div><p className="panel-label">สถานะสุขภาพวันนี้</p><h2>{statusLabels[data.status?.overall as keyof typeof statusLabels]}</h2><p>{guidance?.summary ?? (data.status?.overall === "see_doctor" ? "กรุณาติดต่อทีมดูแลหรือพบแพทย์โดยเร็ว" : "สรุปจากข้อมูลที่คุณบันทึกวันนี้")}</p>{guidance && <div className="overall-guidance"><strong>คำแนะนำ</strong><ul>{guidance.recommendations.map((item) => <li key={item}>{item}</li>)}</ul></div>}</div><span className="overall-icon"><Icon name={data.status?.overall === "excellent" || data.status?.overall === "good" ? "heart" : "activity"} size={32} /></span></section>
         <div className="dashboard-grid"><section className="content-panel chart-panel"><div className="panel-heading"><div><h2>แนวโน้มน้ำหนัก</h2><p className="muted">บันทึก 3 ครั้งล่าสุด · กิโลกรัม</p></div><span className="mini-label">{data.todayEntry.weight.toFixed(1)} กก.</span></div><WeightChart entries={data.recent} /></section>
           <section className="content-panel status-list"><h2>สรุปอาการวันนี้</h2><StatusRow label="น้ำหนัก" status={data.status?.weight} value={`${data.todayEntry.weight.toFixed(1)} กก.`} /><StatusRow label="ความเหนื่อย" status={data.status?.breathlessness} value={breathLabel(data.todayEntry.breathlessness)} /><StatusRow label="การนอน" status={data.status?.sleep} value={sleepLabel(data.todayEntry.sleep)} /><StatusRow label="อาการบวม" status={data.status?.edema} value={edemaLabel(data.todayEntry.edema)} /></section>
         </div>
@@ -36,6 +37,12 @@ export default function DashboardPage() {
 }
 
 function dateText(date: string) { return new Intl.DateTimeFormat("th-TH", { dateStyle: "long", timeZone: "Asia/Bangkok" }).format(new Date(`${date}T12:00:00+07:00`)); }
+function overallGuidanceFor(status?: string) {
+  if (status === "excellent") return { summary: "อาการอยู่ในเกณฑ์ดี ไม่พบสัญญาณบ่งชี้น้ำคั่งเพิ่มขึ้น", recommendations: ["ตรวจน้ำหนักและประเมินอาการทุกวัน", "รับประทานยาตามแพทย์สั่ง"] };
+  if (status === "good") return { summary: "ตรวจพบความเปลี่ยนแปลงของน้ำหนักหรืออาการอาจมีภาวะน้ำคั่งเพิ่มขึ้น", recommendations: ["ติดตามน้ำหนักและอาการอย่างใกล้ชิด", "รับประทานยาตามแพทย์สั่ง", "หากอาการไม่ดีขึ้นภายใน 1-2 วัน ควรไปโรงพยาบาล"] };
+  if (status === "danger") return { summary: "ตรวจพบความเปลี่ยนแปลงของน้ำหนักมากกว่า 2 กิโลกรัมภายใน 2 วัน มีภาวะน้ำคั่งในร่างกาย", recommendations: ["ควรไปพบแพทย์ด่วน"] };
+  return null;
+}
 function StatusRow({ label, status, value }: { label: string; status?: string; value: string }) { return <div className="status-row"><span className="status-text"><strong>{label}</strong><small>{value}</small></span><span className={`status-badge badge-${status}`}>{statusLabels[status as keyof typeof statusLabels] || "—"}</span></div>; }
 function WeightChart({ entries }: { entries: HealthEntry[] }) {
   const ordered = [...entries].reverse(); const width = 520; const height = 190; const pad = { left: 32, right: 18, top: 20, bottom: 34 };
