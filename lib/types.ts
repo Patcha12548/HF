@@ -12,6 +12,7 @@ export interface Patient {
   phone: string;
   sex?: PatientSex;
   age?: number;
+  diureticMedication?: { name: "Furosemide"; doseMg: number } | null;
   createdAt: Date;
   updatedAt: Date;
 }

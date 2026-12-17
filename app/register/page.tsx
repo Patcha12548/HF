@@ -10,18 +10,19 @@ export default function RegisterPage() {
   const router = useRouter();
   const [token, setToken] = useState(""); const [error, setError] = useState(""); const [loading, setLoading] = useState(true); const [saving, setSaving] = useState(false); const [registered, setRegistered] = useState(false); const [saved, setSaved] = useState(false);
   const [patient, setPatient] = useState<{ firstName: string; lastName: string; phone: string; sex: "male" | "female" | null; age: number | null } | null>(null);
+  const [diureticName, setDiureticName] = useState(""); const [diureticDoseMg, setDiureticDoseMg] = useState("");
   useEffect(() => { if (isLocalDevelopment()) { setLoading(false); return; } initLiff().then(async (liff) => {
     if (!liff.isLoggedIn()) { setLoading(false); return; }
     const accessToken = liffToken(liff); setToken(accessToken);
     const response = await fetch("/api/line/profile", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ accessToken }) });
     const data = await response.json();
-    setRegistered(data.registered); setPatient(data.patient); setLoading(false);
+    setRegistered(data.registered); setPatient(data.patient); setDiureticName(data.patient?.diureticMedication?.name ?? ""); setDiureticDoseMg(data.patient?.diureticMedication?.doseMg ? String(data.patient.diureticMedication.doseMg) : ""); setLoading(false);
   }).catch((e) => { setError(e.message); setLoading(false); }); }, [router]);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setError(""); setSaving(true);
     try {
       const form = new FormData(event.currentTarget);
-      const response = await fetch("/api/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ accessToken: token, firstName: form.get("firstName"), lastName: form.get("lastName"), phone: form.get("phone"), sex: form.get("sex"), age: Number(form.get("age")) }) });
+      const response = await fetch("/api/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ accessToken: token, firstName: form.get("firstName"), lastName: form.get("lastName"), phone: form.get("phone"), sex: form.get("sex"), age: Number(form.get("age")), diureticName: form.get("diureticName"), diureticDoseMg: form.get("diureticDoseMg") ? Number(form.get("diureticDoseMg")) : null }) });
       const data = await response.json(); if (!response.ok) throw new Error(data.error);
       if (registered) { setSaved(true); setSaving(false); }
       else router.replace("/from");
@@ -35,6 +36,7 @@ export default function RegisterPage() {
       <label className="field-label">เบอร์โทรศัพท์<input name="phone" type="tel" inputMode="numeric" autoComplete="tel" required pattern="0[968][0-9]{8}" minLength={10} maxLength={10} placeholder="09XXXXXXXX" defaultValue={patient?.phone || ""} /></label>
       <fieldset className="register-sex"><legend>เพศ</legend><div className="radio-list"><label className="radio-choice"><input type="radio" name="sex" value="male" required defaultChecked={patient?.sex === "male"} /><span className="radio-dot" />ชาย</label><label className="radio-choice"><input type="radio" name="sex" value="female" required defaultChecked={patient?.sex === "female"} /><span className="radio-dot" />หญิง</label></div></fieldset>
       <label className="field-label">อายุ <small>ปี</small><input name="age" type="number" inputMode="numeric" min="1" max="120" step="1" required placeholder="กรอกอายุ 1–120 ปี" defaultValue={patient?.age || ""} /></label>
+      <fieldset className="register-medication"><legend>ยาขับปัสสาวะ</legend><label className="field-label" htmlFor="diureticName">ยาที่รับประทาน</label><select id="diureticName" name="diureticName" value={diureticName} onChange={(event) => { setDiureticName(event.target.value); if (!event.target.value) setDiureticDoseMg(""); }}><option value="">ไม่ได้รับประทาน Furosemide</option><option value="Furosemide">Furosemide</option></select>{diureticName === "Furosemide" && <label className="field-label medication-dose" htmlFor="diureticDoseMg">ขนาดยา<span className="measurement-row"><input id="diureticDoseMg" name="diureticDoseMg" type="number" inputMode="numeric" min="1" max="200" step="1" required value={diureticDoseMg} onChange={(event) => setDiureticDoseMg(event.target.value)} placeholder="1–200" /><span className="measurement-unit">mg</span></span></label>}</fieldset>
       {saved && <p className="success-banner"><Icon name="check" />บันทึกข้อมูลส่วนตัวแล้ว</p>}
       {error && <p className="error-text" role="alert">{error}</p>}
       <button className="primary-button" disabled={saving}>{saving ? "กำลังบันทึก…" : registered ? "บันทึกข้อมูลส่วนตัว" : "บันทึกข้อมูลและไปต่อ"}<Icon name="arrow" /></button>

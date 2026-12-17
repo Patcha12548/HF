@@ -10,7 +10,7 @@ export async function POST(request: Request) {
     const patients = await getCollection<Patient>("patients");
     await patients.createIndex({ lineUserId: 1 }, { unique: true });
     const patient = await patients.findOne({ lineUserId: profile.userId });
-    return NextResponse.json({ profile: { displayName: profile.displayName, pictureUrl: profile.pictureUrl }, registered: Boolean(patient), patient: patient ? { firstName: patient.firstName, lastName: patient.lastName, phone: patient.phone, sex: patient.sex ?? null, age: patient.age ?? null } : null });
+    return NextResponse.json({ profile: { displayName: profile.displayName, pictureUrl: profile.pictureUrl }, registered: Boolean(patient), patient: patient ? { firstName: patient.firstName, lastName: patient.lastName, phone: patient.phone, sex: patient.sex ?? null, age: patient.age ?? null, diureticMedication: patient.diureticMedication ?? null } : null });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "เกิดข้อผิดพลาด" }, { status: 401 });
   }
