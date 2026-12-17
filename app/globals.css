@@ -13,7 +13,11 @@ h2 { font-size: 1.35rem; line-height: 1.45; margin-bottom: 8px; }
 .muted { color: var(--muted); margin: 0; }
 .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.1rem; }
 .brand-mark { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border-radius: 14px; background: var(--green); color: white; }
-.login-layout { min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; }
+.language-switcher { display: inline-flex; flex: 0 0 auto; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 11px; background: #f2f7f4; }
+.language-switcher button { min-width: 42px; min-height: 38px; padding: 4px 9px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: .9rem; font-weight: 600; }
+.language-switcher button.selected { background: var(--green); color: #fff; }
+.login-layout { position: relative; min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; }
+.login-language, .admin-language { position: absolute; top: 16px; right: 16px; z-index: 2; }
 .login-intro { min-height: 100svh; background: #e7f2ed; padding: 36px clamp(30px, 7vw, 100px); display: flex; flex-direction: column; justify-content: space-between; }
 .intro-copy { max-width: 490px; align-self: center; margin: 40px 0; }
 .heart-art { width: 96px; height: 96px; display: grid; place-items: center; border-radius: 28px; background: #d4e9e0; color: var(--green); margin-bottom: 30px; }
@@ -51,6 +55,7 @@ h2 { font-size: 1.35rem; line-height: 1.45; margin-bottom: 8px; }
 .patient-header nav { display: flex; align-items: center; gap: 8px; }
 .patient-header nav a { padding: 9px 16px; color: var(--muted); border-radius: 9px; font-weight: 600; }
 .patient-header nav a:hover, .patient-header nav a.active { background: var(--mint); color: var(--green-dark); }
+.patient-header .language-switcher { margin-left: 8px; }
 .small-admin { color: var(--muted); font-size: .9rem; }
 .patient-main { width: min(100% - 40px, 960px); margin: 44px auto 80px; }
 .patient-main.narrow { max-width: 740px; }
@@ -186,6 +191,7 @@ h2 { font-size: 1.35rem; line-height: 1.45; margin-bottom: 8px; }
 .notes-text { padding-top: 12px; border-top: 1px solid var(--line); margin: 14px 0 0; white-space: pre-wrap; }
 .clinical-note { font-size: .9rem; color: var(--muted); }
 .admin-login-layout { min-height: 100svh; display: grid; place-items: center; padding: 28px; }
+.admin-login-layout { position: relative; }
 .admin-brand { position: absolute; top: 28px; left: max(24px, calc((100% - 1000px) / 2)); }
 .admin-login-panel { width: min(100%, 480px); padding: 34px; background: white; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
 .admin-login-panel .primary-button { width: 100%; }
@@ -247,6 +253,7 @@ h2 { font-size: 1.35rem; line-height: 1.45; margin-bottom: 8px; }
   .admin-link { margin-top: 35px; }
   .patient-header { padding: 10px 18px; min-height: 68px; flex-wrap: wrap; }
   .patient-header .brand { font-size: 1rem; }
+  .patient-header .language-switcher { order: 2; margin-left: auto; }
   .patient-header nav { order: 3; width: 100%; }
   .patient-header nav a { flex: 1; text-align: center; padding: 8px 10px; }
   .small-admin { margin-left: auto; }
@@ -290,8 +297,10 @@ h2 { font-size: 1.35rem; line-height: 1.45; margin-bottom: 8px; }
   .admin-login-panel { padding: 25px 19px; }
   .admin-content { width: calc(100% - 24px); margin-top: 25px; }
   .admin-header { padding-inline: 13px; }
+  .admin-header { flex-wrap: wrap; gap: 8px; }
   .admin-header .brand { font-size: .95rem; gap: 8px; }
   .admin-header .brand-mark { width: 38px; height: 38px; flex-basis: 38px; }
+  .admin-header .language-switcher { order: 3; width: 100%; justify-content: center; }
   .logout-button { font-size: .84rem; padding: 6px 9px; gap: 6px; }
   .admin-title { align-items: flex-start; }
   .admin-title .secondary-button { min-height: 44px; padding: 8px; font-size: .83rem; }

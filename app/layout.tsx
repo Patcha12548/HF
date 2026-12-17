@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Kanit } from "next/font/google";
+import { LanguageProvider } from "@/components/language";
 import "./globals.css";
 
 const kanit = Kanit({
@@ -10,10 +11,10 @@ const kanit = Kanit({
 });
 
 export const metadata: Metadata = {
-  title: "บันทึกสุขภาพหัวใจ",
-  description: "บันทึกสุขภาพประจำวันสำหรับผู้ป่วยภาวะหัวใจล้มเหลว",
+  title: "Heart Health Diary | บันทึกสุขภาพหัวใจ",
+  description: "Daily heart health diary for people living with heart failure. | บันทึกสุขภาพประจำวันสำหรับผู้ป่วยภาวะหัวใจล้มเหลว",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="th" className={kanit.variable}><body>{children}</body></html>;
+  return <html lang="th" className={kanit.variable}><body><LanguageProvider>{children}</LanguageProvider></body></html>;
 }

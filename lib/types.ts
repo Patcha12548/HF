@@ -27,7 +27,7 @@ export interface HealthEntry {
   systolic: number;
   diastolic: number;
   pulse: number;
-  diuretic: { morning: boolean; noon: boolean; evening: boolean };
+  diuretic: { morning: boolean; noon: boolean; evening: boolean; bedtime: boolean };
   notes: string;
   createdAt: Date;
   updatedAt: Date;

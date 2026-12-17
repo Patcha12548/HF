@@ -43,7 +43,7 @@ export async function POST(request: Request) {
       && Number.isInteger(input.diastolic) && input.diastolic >= 30 && input.diastolic <= 180
       && Number.isInteger(input.pulse) && input.pulse >= 25 && input.pulse <= 240
       && typeof input.notes === "string" && input.notes.length <= 2000
-      && input.diuretic && [input.diuretic.morning, input.diuretic.noon, input.diuretic.evening].every((value) => typeof value === "boolean");
+      && input.diuretic && [input.diuretic.morning, input.diuretic.noon, input.diuretic.evening, input.diuretic.bedtime].every((value) => typeof value === "boolean");
     if (!valid) return NextResponse.json({ error: "ข้อมูลไม่ครบหรือไม่อยู่ในช่วงที่กำหนด กรุณาตรวจสอบอีกครั้ง" }, { status: 400 });
     const entries = await getCollection<HealthEntry>("entries");
     await entries.createIndex({ lineUserId: 1, date: 1 }, { unique: true });
