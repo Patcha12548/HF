@@ -62,6 +62,12 @@ h2 { font-size: 1.35rem; line-height: 1.45; margin-bottom: 8px; }
 .form-panel { padding: clamp(22px, 4vw, 36px); }
 .field-label { display: flex; flex-direction: column; gap: 7px; margin: 0 0 22px; font-weight: 600; }
 .field-label small { color: var(--muted); display: inline; font-size: .83rem; font-weight: 500; }
+.measurement-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.field-label .measurement-row input { width: 0; min-width: 0; flex: 1; padding-right: 10px; padding-left: 10px; }
+.measurement-unit { color: var(--muted); font-size: .88rem; font-weight: 500; white-space: nowrap; }
+.pressure-row { gap: 7px; }
+.field-label .pressure-row input { padding-right: 8px; padding-left: 8px; }
+.pressure-group { min-width: 0; }
 .register-sex { border: 0; padding: 0; margin: 0 0 22px; }
 .register-sex legend { font-weight: 600; margin-bottom: 7px; }
 .field-label input, .search-box input, .form-panel textarea { width: 100%; min-height: 58px; padding: 12px 15px; color: var(--ink); background: #fff; border: 1.5px solid #aebfba; border-radius: 10px; }
@@ -225,6 +231,7 @@ h2 { font-size: 1.35rem; line-height: 1.45; margin-bottom: 8px; }
   .form-section { padding: 21px 18px; }
   .field-grid.three { grid-template-columns: 1fr 1fr; }
   .field-grid .field-label { font-size: .95rem; }
+  .field-grid .pressure-group { grid-column: 1 / -1; }
   .field-label input { min-height: 56px; }
   .check-row { flex-direction: column; gap: 8px; }
   .check-choice { min-height: 54px; justify-content: flex-start; }
