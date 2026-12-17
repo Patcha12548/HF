@@ -10,6 +10,16 @@ import type { HealthEntryInput } from "@/lib/types";
 
 type Loaded = { token: string; today: string; entry: (HealthEntryInput & { date: string }) | null; error?: string };
 
+const weekdayColorClass: Record<string, string> = {
+  "วันจันทร์": "weekday-monday",
+  "วันอังคาร": "weekday-tuesday",
+  "วันพุธ": "weekday-wednesday",
+  "วันพฤหัสบดี": "weekday-thursday",
+  "วันศุกร์": "weekday-friday",
+  "วันเสาร์": "weekday-saturday",
+  "วันอาทิตย์": "weekday-sunday",
+};
+
 export default function EntryPage() {
   const router = useRouter(); const [loaded, setLoaded] = useState<Loaded | null>(null); const [busy, setBusy] = useState(false); const [error, setError] = useState("");
   useEffect(() => { if (isLocalDevelopment()) { setLoaded({ token: "", today: "", entry: null }); return; } initLiff().then(async (liff) => {
@@ -27,8 +37,10 @@ export default function EntryPage() {
     try { const response = await fetch("/api/entries", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${loaded.token}` }, body: JSON.stringify({ entry }) }); const data = await response.json(); if (!response.ok) throw new Error(data.error); router.push("/dashboard?saved=1"); }
     catch (e) { setError(e instanceof Error ? e.message : "บันทึกไม่สำเร็จ"); setBusy(false); }
   }
-  const dateLabel = loaded?.today ? new Intl.DateTimeFormat("th-TH", { dateStyle: "long", timeZone: "Asia/Bangkok" }).format(new Date(`${loaded.today}T12:00:00+07:00`)) : "";
-  return <><PatientHeader current="form" /><main className="patient-main narrow"><div className="page-title"><span className="section-icon"><Icon name="calendar" /></span><div><p className="date-line">{dateLabel || "บันทึกประจำวัน"}</p><h1>{loaded?.entry ? "แก้ไขบันทึกวันนี้" : "บันทึกสุขภาพวันนี้"}</h1></div></div>
+  const currentDate = loaded?.today ? new Date(`${loaded.today}T12:00:00+07:00`) : null;
+  const dateLabel = currentDate ? new Intl.DateTimeFormat("th-TH", { dateStyle: "long", timeZone: "Asia/Bangkok" }).format(currentDate) : "";
+  const weekdayLabel = currentDate ? new Intl.DateTimeFormat("th-TH", { weekday: "long", timeZone: "Asia/Bangkok" }).format(currentDate) : "";
+  return <><PatientHeader current="form" /><main className="patient-main narrow"><div className="page-title"><span className="section-icon"><Icon name="calendar" /></span><div>{weekdayLabel && <span className={`weekday-badge ${weekdayColorClass[weekdayLabel] ?? ""}`}>{weekdayLabel}</span>}<p className="date-line">{dateLabel || "บันทึกประจำวัน"}</p><h1>{loaded?.entry ? "แก้ไขบันทึกวันนี้" : "บันทึกสุขภาพวันนี้"}</h1></div></div>
     {!loaded ? <div className="loading-box">กำลังโหลดแบบบันทึก…</div> : !loaded.token ? <div className="form-panel"><h2>{loaded.error || "เข้าสู่ระบบ LINE เพื่อบันทึกสุขภาพ"}</h2><button className="primary-button" onClick={login}>เข้าสู่ระบบด้วย LINE</button></div> : <form className="form-panel entry-form" onSubmit={submit}>
       <section className="form-section"><h2><span className="step-number">1</span>ข้อมูลร่างกาย</h2><div className="field-grid three"><label className="field-label">น้ำหนัก <small>กิโลกรัม</small><input name="weight" type="number" inputMode="decimal" step="0.1" min="20" max="300" required defaultValue={loaded.entry?.weight} placeholder="เช่น 65.5" /></label><label className="field-label">ความดันตัวบน <small>mmHg</small><input name="systolic" type="number" inputMode="numeric" min="50" max="280" required defaultValue={loaded.entry?.systolic} placeholder="เช่น 120" /></label><label className="field-label">ความดันตัวล่าง <small>mmHg</small><input name="diastolic" type="number" inputMode="numeric" min="30" max="180" required defaultValue={loaded.entry?.diastolic} placeholder="เช่น 80" /></label><label className="field-label">ชีพจร <small>ครั้ง/นาที</small><input name="pulse" type="number" inputMode="numeric" min="25" max="240" required defaultValue={loaded.entry?.pulse} placeholder="เช่น 72" /></label></div></section>
       <RadioSection name="edema" title="วันนี้มีอาการบวมหรือไม่" options={edemaOptions} selected={loaded.entry?.edema || "none"} />

@@ -19,6 +19,14 @@ h2 { font-size: 1.35rem; line-height: 1.45; margin-bottom: 8px; }
 .heart-art { width: 96px; height: 96px; display: grid; place-items: center; border-radius: 28px; background: #d4e9e0; color: var(--green); margin-bottom: 30px; }
 .heart-art svg { width: 53px; height: 53px; stroke-width: 1.5; }
 .eyebrow, .date-line { color: var(--green); font-weight: 600; margin: 0 0 8px; }
+.weekday-badge { display: inline-flex; align-items: center; min-height: 38px; padding: 6px 14px; margin: 0 0 8px; border: 1px solid transparent; border-radius: 11px; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.weekday-monday { color: #654e00; background: #fff3c4; border-color: #efd979; }
+.weekday-tuesday { color: #812c48; background: #ffe6ee; border-color: #efb8ca; }
+.weekday-wednesday { color: #285a35; background: #e1f3e4; border-color: #b6dbbe; }
+.weekday-thursday { color: #77400a; background: #ffebd7; border-color: #efc494; }
+.weekday-friday { color: #174a70; background: #e1f0ff; border-color: #b5d4f0; }
+.weekday-saturday { color: #593981; background: #f0e7ff; border-color: #d0b9f2; }
+.weekday-sunday { color: #8d2f2b; background: #ffe6e3; border-color: #edb9b4; }
 .intro-copy h1 { font-size: clamp(2.8rem, 6vw, 4.25rem); margin-bottom: 18px; }
 .intro-copy > p:last-child { max-width: 420px; font-size: 1.17rem; color: #49635f; }
 .intro-foot { color: var(--muted); font-size: .95rem; margin: 0; }
