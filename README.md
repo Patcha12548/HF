@@ -35,8 +35,8 @@ Environment variables:
 
 - ผู้ป่วยต้องเพิ่ม LINE OA เป็นเพื่อน และลงทะเบียน Furosemide พร้อมช่วงเวลารับประทานที่ต้องการ
 - ตั้ง `LINE_CHANNEL_ACCESS_TOKEN` จาก Messaging API channel และ `CRON_SECRET` เป็น secret เดียวกันทั้งใน Vercel และบริการเรียกงานตามเวลา
-- ตั้งบริการ cron ภายนอกให้เรียก `GET https://<โดเมนเว็บ>/api/cron/medication-reminders` ทุก 30 นาที พร้อม header `Authorization: Bearer <CRON_SECRET>` ตลอดวัน ระบบจะส่งเฉพาะเวลา 08:00–10:00, 12:00–14:00, 17:00–19:00 และ 20:00–22:00 ตามเวลาไทย
+- ตั้งบริการ cron ภายนอกให้เรียก `GET https://<โดเมนเว็บ>/api/cron/medication-reminders` ทุก 5 นาที พร้อม header `Authorization: Bearer <CRON_SECRET>` ตลอดวัน ระบบจะเตือนมื้อกลางวันเวลา 14:00–15:00 ทุก 5 นาที ส่วนมื้อเช้า 08:00–10:00 มื้อเย็น 17:00–19:00 และก่อนนอน 20:00–22:00 เตือนทุก 30 นาที ตามเวลาไทย
 - ระบบจะข้ามการส่งทันทีเมื่อพบว่าติ๊กเวลานั้นในบันทึกของวันแล้ว และมีการป้องกันการส่งซ้ำในรอบเวลาเดียวกัน
 - Flex message เปิดแบบฟอร์มผ่าน LIFF URL `https://liff.line.me/2010750234-n5ttM8hH/from`
 
-Vercel Hobby เรียก cron ได้สูงสุดวันละครั้ง จึงไม่สามารถทำรอบ 30 นาทีตามนี้ด้วย Vercel Cron บนแผน Hobby ได้ ต้องใช้บริการ cron ภายนอกหรือแผนที่รองรับความถี่ดังกล่าว ([Vercel Cron limits](https://vercel.com/changelog/cron-jobs-now-support-100-per-project-on-every-plan)).
+Vercel Hobby เรียก cron ได้สูงสุดวันละครั้ง จึงไม่สามารถทำรอบ 5 นาทีตามนี้ด้วย Vercel Cron บนแผน Hobby ได้ ต้องใช้บริการ cron ภายนอกหรือแผนที่รองรับความถี่ดังกล่าว ([Vercel Cron limits](https://vercel.com/changelog/cron-jobs-now-support-100-per-project-on-every-plan)).

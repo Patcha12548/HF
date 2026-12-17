@@ -9,11 +9,11 @@ export const dynamic = "force-dynamic";
 type ReminderSlot = "morning" | "noon" | "evening" | "bedtime";
 type ReminderLog = { _id: string; state: "sending" | "sent" | "failed"; lockedAt: Date; createdAt: Date; sentAt?: Date };
 
-const slots: Record<ReminderSlot, { label: string; start: number; end: number }> = {
-  morning: { label: "มื้อเช้า", start: 8, end: 10 },
-  noon: { label: "มื้อกลางวัน", start: 12, end: 14 },
-  evening: { label: "มื้อเย็น", start: 17, end: 19 },
-  bedtime: { label: "ก่อนนอน", start: 20, end: 22 },
+const slots: Record<ReminderSlot, { label: string; start: number; end: number; interval: number }> = {
+  morning: { label: "มื้อเช้า", start: 8, end: 10, interval: 30 },
+  noon: { label: "มื้อกลางวัน", start: 14, end: 15, interval: 5 },
+  evening: { label: "มื้อเย็น", start: 17, end: 19, interval: 30 },
+  bedtime: { label: "ก่อนนอน", start: 20, end: 22, interval: 30 },
 };
 
 function bangkokTime(now: Date) {
@@ -83,11 +83,15 @@ export async function GET(request: Request) {
 
   const now = new Date();
   const { hour, minute } = bangkokTime(now);
-  const scheduledMinute = minute <= 4 ? 0 : minute >= 30 && minute <= 34 ? 30 : null;
-  if (scheduledMinute === null) return NextResponse.json({ ok: true, sent: 0, reason: "outside scheduled minute" });
-  const scheduledTime = hour * 60 + scheduledMinute;
-  const slot = (Object.keys(slots) as ReminderSlot[]).find((name) => scheduledTime >= slots[name].start * 60 && scheduledTime <= slots[name].end * 60);
+  const slot = (Object.keys(slots) as ReminderSlot[]).find((name) => {
+    const schedule = slots[name];
+    const minuteInInterval = minute % schedule.interval;
+    const scheduledMinute = minute - minuteInInterval;
+    const scheduledTime = hour * 60 + scheduledMinute;
+    return minuteInInterval <= 4 && scheduledTime >= schedule.start * 60 && scheduledTime <= schedule.end * 60;
+  });
   if (!slot) return NextResponse.json({ ok: true, sent: 0, reason: "outside reminder window" });
+  const scheduledMinute = minute - (minute % slots[slot].interval);
 
   try {
     const date = bangkokDateKey(now);
