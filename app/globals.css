@@ -1,7 +1,7 @@
 :root { --ink: #193d3b; --muted: #526d6b; --green: #176b5e; --green-dark: #10554d; --mint: #e9f4ef; --paper: #f7faf8; --line: #d9e6e1; --white: #fff; --excellent: #176b5e; --caution: #946000; --danger: #a33631; --shadow: 0 8px 24px rgba(35, 70, 63, .07); }
 * { box-sizing: border-box; }
 html { background: var(--paper); scroll-behavior: smooth; }
-body { margin: 0; color: var(--ink); font-family: "Leelawadee UI", Tahoma, sans-serif; font-size: 18px; line-height: 1.65; }
+body { margin: 0; color: var(--ink); font-family: var(--font-kanit), Tahoma, sans-serif; font-size: 18px; line-height: 1.65; }
 button, input, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
@@ -19,14 +19,16 @@ h2 { font-size: 1.35rem; line-height: 1.45; margin-bottom: 8px; }
 .heart-art { width: 96px; height: 96px; display: grid; place-items: center; border-radius: 28px; background: #d4e9e0; color: var(--green); margin-bottom: 30px; }
 .heart-art svg { width: 53px; height: 53px; stroke-width: 1.5; }
 .eyebrow, .date-line { color: var(--green); font-weight: 600; margin: 0 0 8px; }
-.weekday-badge { display: inline-flex; align-items: center; min-height: 38px; padding: 6px 14px; margin: 0 0 8px; border: 1px solid transparent; border-radius: 11px; font-size: 1rem; font-weight: 700; line-height: 1.3; }
-.weekday-monday { color: #654e00; background: #fff3c4; border-color: #efd979; }
-.weekday-tuesday { color: #812c48; background: #ffe6ee; border-color: #efb8ca; }
-.weekday-wednesday { color: #285a35; background: #e1f3e4; border-color: #b6dbbe; }
-.weekday-thursday { color: #77400a; background: #ffebd7; border-color: #efc494; }
-.weekday-friday { color: #174a70; background: #e1f0ff; border-color: #b5d4f0; }
-.weekday-saturday { color: #593981; background: #f0e7ff; border-color: #d0b9f2; }
-.weekday-sunday { color: #8d2f2b; background: #ffe6e3; border-color: #edb9b4; }
+.weekday-date-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.weekday-date-row .date-line { margin: 0; font-size: .95rem; white-space: nowrap; }
+.weekday-badge { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 10px; border: 1px solid transparent; border-radius: 11px; color: #fff; font-size: .95rem; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.weekday-monday { background: #8a6b00; border-color: #755b00; }
+.weekday-tuesday { background: #9d3d63; border-color: #853250; }
+.weekday-wednesday { background: #2f6b3b; border-color: #255930; }
+.weekday-thursday { background: #a94f0b; border-color: #8e4007; }
+.weekday-friday { background: #1f5f91; border-color: #184d77; }
+.weekday-saturday { background: #6a4598; border-color: #56367e; }
+.weekday-sunday { background: #a53331; border-color: #882725; }
 .intro-copy h1 { font-size: clamp(2.8rem, 6vw, 4.25rem); margin-bottom: 18px; }
 .intro-copy > p:last-child { max-width: 420px; font-size: 1.17rem; color: #49635f; }
 .intro-foot { color: var(--muted); font-size: .95rem; margin: 0; }
