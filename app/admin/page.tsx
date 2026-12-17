@@ -30,5 +30,5 @@ function dateText(date: string) { return new Intl.DateTimeFormat("th-TH", { date
 function dateShort(date: string) { return new Intl.DateTimeFormat("th-TH", { day: "numeric", month: "short", year: "2-digit", timeZone: "Asia/Bangkok" }).format(new Date(`${date}T12:00:00+07:00`)); }
 function edemaLabel(value: string) { return ({ none: "ไม่บวม", ankle: "ข้อเท้า", shin: "หน้าแข้ง" } as Record<string, string>)[value]; }
 function breathLabel(value: string) { return ({ normal: "ไม่เหนื่อย", fast_walk: "เหนื่อยเวลาเดินเร็ว", rest_or_faint: "เหนื่อยขณะพัก / หน้ามืด" } as Record<string, string>)[value]; }
-function sleepLabel(value: string) { return ({ flat: "นอนราบได้", cough_or_breathless: "ไอหรือเหนื่อย", cannot_lie_flat: "นอนราบไม่ได้" } as Record<string, string>)[value]; }
+function sleepLabel(value: string) { return ({ flat: "นอนราบได้", cough_or_breathless: "ไอหรือเหนื่อย (เหนื่อยต้องลุกมานั่ง)", cannot_lie_flat: "นอนราบไม่ได้เลย" } as Record<string, string>)[value]; }
 function sexLabel(value?: string | null) { return value === "male" ? "ชาย" : value === "female" ? "หญิง" : "ไม่ระบุเพศ"; }

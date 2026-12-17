@@ -1,4 +1,4 @@
-:root { --ink: #193d3b; --muted: #526d6b; --green: #176b5e; --green-dark: #10554d; --mint: #e9f4ef; --paper: #f7faf8; --line: #d9e6e1; --white: #fff; --excellent: #176b5e; --caution: #946000; --danger: #a33631; --shadow: 0 8px 24px rgba(35, 70, 63, .07); }
+:root { --ink: #193d3b; --muted: #526d6b; --green: #176b5e; --green-dark: #10554d; --mint: #e9f4ef; --paper: #f7faf8; --line: #d9e6e1; --white: #fff; --caution: #946000; --danger: #a33631; --shadow: 0 8px 24px rgba(35, 70, 63, .07); }
 * { box-sizing: border-box; }
 html { background: var(--paper); scroll-behavior: smooth; }
 body { margin: 0; color: var(--ink); font-family: var(--font-kanit), Tahoma, sans-serif; font-size: 18px; line-height: 1.65; }
@@ -122,9 +122,9 @@ h2 { font-size: 1.35rem; line-height: 1.45; margin-bottom: 8px; }
 .empty-state p { color: var(--muted); }
 .empty-state .primary-button { margin-top: 8px; }
 .overall-panel { min-height: 160px; padding: 26px 30px; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; border-radius: 16px; margin-bottom: 20px; border: 1px solid; }
-.status-excellent, .status-good { background: #eaf5ef; color: #175a4d; border-color: #c7e2d2; }
+.status-good { background: #eaf5ef; color: #175a4d; border-color: #c7e2d2; }
 .status-caution { background: #fff6df; color: #795209; border-color: #f0d99a; }
-.status-danger, .status-see_doctor { background: #fff0ee; color: #842d29; border-color: #e9bcb7; }
+.status-danger { background: #fff0ee; color: #842d29; border-color: #e9bcb7; }
 .overall-panel h2 { font-size: 1.8rem; margin-bottom: 2px; }
 .overall-panel p { margin: 0; }
 .overall-panel .panel-label { font-weight: 600; opacity: .9; }
@@ -151,9 +151,9 @@ h2 { font-size: 1.35rem; line-height: 1.45; margin-bottom: 8px; }
 .status-text { display: flex; flex-direction: column; line-height: 1.4; }
 .status-text small { color: var(--muted); font-size: .83rem; }
 .status-badge { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 34px; padding: 4px 11px; border-radius: 20px; font-size: .85rem; font-weight: 700; white-space: nowrap; }
-.badge-excellent, .badge-good { color: #175a4d; background: #e4f2e9; }
+.badge-good { color: #175a4d; background: #e4f2e9; }
 .badge-caution { color: #76500a; background: #fff1cb; }
-.badge-danger, .badge-see_doctor { color: #8a2e2a; background: #fde5e2; }
+.badge-danger { color: #8a2e2a; background: #fde5e2; }
 .today-details { margin-bottom: 18px; }
 .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-weight: 700; }
 .detail-strip { display: flex; flex-wrap: wrap; gap: 12px 32px; padding-top: 16px; }

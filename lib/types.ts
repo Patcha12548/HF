@@ -1,7 +1,8 @@
 export type Edema = "none" | "ankle" | "shin";
 export type Breathlessness = "normal" | "fast_walk" | "rest_or_faint";
 export type SleepStatus = "flat" | "cough_or_breathless" | "cannot_lie_flat";
-export type OverallStatus = "excellent" | "good" | "caution" | "danger" | "see_doctor";
+export type HealthStatus = "good" | "caution" | "danger";
+export type OverallStatus = HealthStatus;
 export type PatientSex = "male" | "female";
 
 export interface Patient {
